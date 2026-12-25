@@ -1,0 +1,5 @@
+#!/bin/sh
+if pgrep -x battery >/dev/null 2>&1; then
+    exit 0
+fi
+exec /home/daniel/Programming/system/battery_low/battery

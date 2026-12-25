@@ -1,0 +1,2 @@
+#!/bin/sh
+exec i3-nagbar -t warning -m "Battery low: ${1:-?}%. Plug in the charger."
