@@ -82,11 +82,13 @@ Add the launcher to your i3 configuration, near the other `exec` lines:
 exec_always --no-startup-id /path/to/battery-low-void-laptop/start-battery
 ```
 
-Then reload i3:
+Then restart i3:
 
 ```sh
-i3-msg reload
+i3-msg restart
 ```
+
+`i3-msg reload` re-reads the configuration, but it does not execute `exec` or `exec_always` lines. Use an i3 restart (or log out and back in) to start the monitor. The regular `exec` lines are skipped during an in-place restart, which is why this monitor is started with `exec_always`.
 
 Check that the monitor is running:
 
@@ -94,7 +96,7 @@ Check that the monitor is running:
 pgrep -a -x battery
 ```
 
-You should see exactly one process. The launcher's `pgrep` guard prevents duplicate monitors on i3 reloads and restarts.
+You should see exactly one process. The launcher's `pgrep` guard prevents duplicate monitors on i3 restarts or repeated launcher runs.
 
 ## Testing the alert
 
@@ -128,14 +130,14 @@ To change the threshold, poll interval, or assembly logic:
 4. Restart it through the i3 autostart:
 
    ```sh
-   i3-msg reload
+   i3-msg restart
    ```
 
-Because the i3 line uses `exec_always` and the launcher checks for an existing process, the reload starts exactly one new monitor.
+Because the i3 line uses `exec_always` and the launcher checks for an existing process, an i3 restart starts exactly one new monitor. An i3 reload does not run autostart lines, so it will not start the monitor if it has been stopped.
 
 Changing only the notification text or delivery mechanism means editing `notify-battery`; no rebuild or monitor restart is required. Existing monitors invoke that script when the next alert fires.
 
-Changing the i3 configuration itself only requires reloading i3. If a monitor is already running, the launcher guard makes the reload harmless.
+Most i3 configuration changes take effect with a reload. If you add or change an `exec` or `exec_always` line, however, you need an i3 restart (or a new login) for it to be executed. If a monitor is already running, the launcher guard prevents the restart from creating a duplicate.
 
 ## How it works
 
